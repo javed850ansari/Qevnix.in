@@ -1,8 +1,8 @@
-// QEVNIX frontend -> Render backend API routing.
+// QEVNIX frontend -> Cloudflare Worker API routing.
 (function () {
   var host = location.hostname.toLowerCase();
   var local = host === "localhost" || host === "127.0.0.1";
-  var BACKEND = "https://qevnix-website.onrender.com";
+  var BACKEND = "https://qevnix-api.javed850ansari.workers.dev";
   var base = local ? "" : BACKEND;
   window.QEVNIX_API_BASE = base;
   if (!base || !window.fetch) return;
