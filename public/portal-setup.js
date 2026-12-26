@@ -9,7 +9,7 @@
       var host = document.getElementById("portalSetup");
       if (!host) return;
       if (!token) {
-        host.innerHTML = '<div class="panel" style="margin-top:28px"><h2>Your customer portal</h2><p>Track your project in the portal. Sign in with the email you used for payment. If you cannot sign in, message us on WhatsApp and we will help.</p><a class="btn btn-outline" href="customer-portal.html">Open customer portal</a></div>';
+        host.innerHTML = '<div class="panel" style="margin-top:28px"><h2>Your customer portal</h2><p>Open your dashboard to see your project status. If you cannot log in, message us on WhatsApp and we will help.</p><a class="btn btn-outline" href="customer-portal.html">Open customer portal</a></div>';
         return;
       }
       host.innerHTML = '<form class="contact-form" id="setupForm" style="margin-top:28px" novalidate><h3>Create your portal password</h3>' +
