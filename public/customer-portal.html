@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script src="config.js"></script>
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1827"><title>My Dashboard | QEVNIX</title>
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#152033;--ink-2:#1f2f47;--paper:#f7f8f6;--tint:#edf0e9;--lime:#b9e36c;--lime-h:#a8d45a;--green:#3f5f14;--brand:#508918;--muted:#505c6b;--soft:#667384;--line:#dde2d8;--night:#0f1827;--red:#b42318;--r:16px;--sh1:0 1px 2px rgba(21,32,51,.05),0 10px 28px -14px rgba(21,32,51,.14);--sh2:0 2px 4px rgba(21,32,51,.06),0 28px 52px -22px rgba(21,32,51,.28);--head:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;font:16px/1.55 var(--body);background:var(--paper);color:var(--ink)}
+h1,h2,h3{font-family:var(--head);letter-spacing:-.02em;margin:0}p{margin:0}a{color:var(--ink)}
+.hidden{display:none!important}.muted{color:var(--soft)}.sr{position:absolute;left:-9999px}
+button{font:inherit;cursor:pointer}svg{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid transparent;font:800 15px var(--head);text-decoration:none;transition:background .15s,transform .15s,box-shadow .15s}
+.btn:active{transform:translateY(1px)}.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--ink);color:#fff;box-shadow:0 5px 14px rgba(21,32,51,.18)}.btn-primary:hover{background:var(--ink-2)}
+.btn-lime{background:var(--lime);color:var(--ink);box-shadow:0 5px 14px rgba(120,160,40,.28)}.btn-lime:hover{background:var(--lime-h)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}.btn-ghost:hover{border-color:#b9c3b0;background:var(--paper)}
+.btn-sm{min-height:38px;padding:0 14px;font-size:14px;border-radius:10px}
+.btn-danger{background:#fff;color:var(--red);border-color:#f1c7c2}.btn-danger:hover{background:#fef3f2}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}
+input,textarea,select{width:100%;min-height:48px;padding:12px 14px;border:1px solid #cfd6c8;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}input:focus,textarea:focus,select:focus{outline:3px solid rgba(185,227,108,.55);border-color:var(--brand)}
+.msg{min-height:22px;margin-top:12px;font-size:14px}.msg.error{color:var(--red)}.msg.ok{color:var(--green)}
+
+/* boot */
+.boot{min-height:100vh;display:grid;place-items:center;background:var(--night)}
+.spin{width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.15);border-top-color:var(--lime);animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+
+/* auth */
+.auth{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.auth-side{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 15% -10%,rgba(185,227,108,.22),transparent 60%),linear-gradient(160deg,var(--night),#16233a 70%);color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:36px}
+.auth-side .logo{height:46px;width:auto}
+.auth-side h2{font-size:clamp(30px,3.4vw,44px);line-height:1.1;max-width:520px;margin-top:40px}
+.auth-side h2 em{font-style:normal;color:var(--lime)}
+.auth-side .lead{color:#b4c0cf;max-width:470px;margin-top:16px;font-size:17px}
+.perks{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:14px}.perks li{display:flex;gap:12px;align-items:flex-start;color:#dbe3ec}
+.perks .tick{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(185,227,108,.16);color:var(--lime);display:grid;place-items:center}
+.auth-side small{color:#8ea0b4}
+.auth-main{display:flex;align-items:center;justify-content:center;padding:36px 24px;background:#fff}
+.auth-card{width:100%;max-width:440px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:var(--tint);border-radius:14px;margin-bottom:26px}
+.tab{min-height:44px;border:0;border-radius:10px;background:transparent;font:800 15px var(--head);color:var(--muted)}.tab[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:var(--sh1)}
+.auth-card h1{font-size:30px}.auth-card .sub{color:var(--soft);margin:8px 0 6px}
+.auth-card .btn{width:100%;margin-top:22px}.auth-back{display:block;text-align:center;margin-top:22px;font-size:14px;color:var(--soft)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* app shell */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid rgba(20,32,51,.09);box-shadow:0 8px 28px rgba(14,25,42,.06)}
+.bar{max-width:1120px;margin:0 auto;padding:0 24px;min-height:74px;display:flex;align-items:center;gap:20px}
+.bar .logo{height:42px;width:auto}.bar nav{display:flex;gap:4px;margin-left:12px}
+.bar nav a{padding:10px 16px;border-radius:10px;text-decoration:none;font:700 15px var(--head);color:var(--muted)}.bar nav a:hover{background:var(--tint);color:var(--ink)}
+.bar nav a[aria-current=page]{background:var(--ink);color:#fff}
+.bar .right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.me{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px}.av{width:38px;height:38px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font:800 16px var(--head)}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 24px 72px}
+.sect{margin-top:36px}.sect-h{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}.sect-h h2{font-size:24px}.sect-h p{color:var(--soft);margin-top:4px}
+
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:34px;color:#fff;background:radial-gradient(700px 360px at 90% -20%,rgba(185,227,108,.28),transparent 60%),linear-gradient(150deg,var(--night),#1a2a45)}
+.hero h1{font-size:clamp(26px,3.4vw,38px)}.hero .mail{color:#b4c0cf;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.stat{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.stat small{display:block;color:#9fb0c3;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}.stat b{display:block;font:800 24px var(--head);margin-top:4px}.stat span{color:#b4c0cf;font-size:13px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.action{display:flex;gap:14px;align-items:flex-start;padding:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.action:hover{transform:translateY(-2px);box-shadow:var(--sh2)}.action .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--lime);display:grid;place-items:center}
+.action h3{font-size:16px}.action p{color:var(--soft);font-size:14px;margin-top:2px}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh1)}
+.project{padding:22px;margin-bottom:16px}.project-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.project h3{font-size:19px}.project .desc{color:var(--soft);margin-top:4px;font-size:15px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:var(--tint);color:var(--ink);font:700 13px var(--head)}
+.pill.live{background:#e4f6c4;color:var(--green)}.pill.review{background:#fff1c9;color:#7a5200}.pill.progress{background:#dfe9fb;color:#1c3f86}.pill.warn{background:#fdeaea;color:var(--red)}
+.track{display:flex;margin:22px 0 8px;padding:0;list-style:none}.track li{flex:1;text-align:center;font-size:13px;font-weight:700;color:#98a2b3;position:relative;padding-top:34px}
+.track li:before{content:"";position:absolute;top:4px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;border:3px solid #d0d5dd;z-index:1}
+.track li:after{content:"";position:absolute;top:13px;left:-50%;width:100%;height:4px;background:#e4e7ec}.track li:first-child:after{display:none}
+.track li.done{color:var(--green)}.track li.done:before{background:var(--brand);border-color:var(--brand)}.track li.done:after,.track li.now:after{background:var(--brand)}
+.track li.now{color:var(--ink)}.track li.now:before{border-color:var(--ink);box-shadow:0 0 0 5px rgba(185,227,108,.55)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.kv small{display:block;color:var(--soft);font-size:13px}.kv b{font:800 18px var(--head)}
+.empty{padding:44px 24px;text-align:center}.empty svg{margin:0 auto 14px}.empty h3{font-size:20px}.empty p{color:var(--soft);margin:6px auto 20px;max-width:420px}
+
+/* products */
+.meter{min-width:240px}.meter .row{display:flex;justify-content:space-between;font-weight:700;font-size:14px;margin-bottom:6px}.bar-bg{height:10px;border-radius:99px;background:var(--tint);overflow:hidden}.bar-fg{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--brand),var(--lime));transition:width .3s}
+.notice{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;padding:16px 18px;border-radius:14px;background:#fff7e0;border:1px solid #f1dc9c;margin-bottom:18px}.notice p{flex:1;min-width:220px;color:#5e4500;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.prod{overflow:hidden;display:flex;flex-direction:column}.prod .ph{aspect-ratio:4/3;background:var(--tint);display:grid;place-items:center;color:#9aa78f;position:relative}
+.prod .ph img{width:100%;height:100%;object-fit:cover;display:block}.prod .badge{position:absolute;top:10px;left:10px;background:rgba(21,32,51,.85);color:#fff;font:700 12px var(--head);padding:4px 10px;border-radius:99px}
+.prod .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}.prod h3{font-size:16px;line-height:1.3}.prod .price{font:800 18px var(--head);color:var(--green)}
+.prod .cat{align-self:flex-start;font-size:12px;font-weight:700;color:var(--muted);background:var(--tint);padding:3px 10px;border-radius:99px}
+.prod .ops{display:flex;gap:8px;margin-top:auto;padding-top:10px}.prod .ops .btn{flex:1;padding:0 8px}
+.how{margin-top:22px;padding:18px 20px}.how summary{cursor:pointer;font:800 16px var(--head)}.how p{color:var(--soft);font-size:14px;margin-top:10px}
+.how pre{margin:12px 0 0;padding:14px;border-radius:12px;background:var(--night);color:#d6e2ef;font-size:13px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,24,39,.6);backdrop-filter:blur(4px)}
+.sheet{width:100%;max-width:540px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:22px;padding:26px;box-shadow:var(--sh2)}
+.sheet h2{font-size:22px}.drop{display:flex;align-items:center;gap:16px;padding:14px;border:2px dashed #c4cfb8;border-radius:14px;background:var(--paper);cursor:pointer}
+.drop .thumb{flex:none;width:88px;height:88px;border-radius:12px;background:var(--tint);display:grid;place-items:center;overflow:hidden;color:#9aa78f}.drop .thumb img{width:100%;height:100%;object-fit:cover}
+.drop b{display:block}.drop span{color:var(--soft);font-size:13px}
+.sheet .btns{display:flex;gap:10px;margin-top:22px}.sheet .btns .btn{flex:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:80;background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;box-shadow:var(--sh2);max-width:calc(100% - 32px)}
+
+@media(max-width:900px){.topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:#fff}.auth{grid-template-columns:1fr}.auth-side{padding:26px 22px 28px;gap:14px}.auth-side h2{font-size:26px;margin-top:18px}.auth-side .lead,.perks,.auth-side small{display:none}.auth-main{align-items:flex-start;padding:26px 20px 44px}
+ .bar{min-height:62px;padding:0 16px;gap:10px}.bar .logo{height:34px}.bar nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:#fff;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;z-index:30}
+ .bar nav a{flex:1;text-align:center;padding:10px 4px;font-size:13px}.me .nm{display:none}.wrap{padding:18px 16px 96px}.hero{padding:24px 20px;border-radius:20px}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stat{padding:12px}.stat b{font-size:19px}.stat span{display:none}.actions{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr);gap:12px}.prod .bd{padding:12px}.prod .ops{flex-direction:column}.meter{width:100%}.sheet{padding:20px;border-radius:20px}.field-row{grid-template-columns:1fr}
+ .track li{font-size:11px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+</style></head><body>
+
+<div id="boot" class="boot"><div class="spin" role="status" aria-label="Loading"></div></div>
+
+<main id="authView" class="auth hidden">
+  <aside class="auth-side">
+    <div><a href="index.html"><img class="logo" src="logo-light.png" alt="QEVNIX" width="155" height="42"></a>
+      <h2>Your business, online and <em>in your control.</em></h2>
+      <p class="lead">One place to buy your plan, follow your website's progress and keep your products up to date.</p>
+      <ul class="perks">
+        <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Track your website from Received to Live</span></li>
+        <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Add, edit and remove your products with photos</span></li>
+        <li><span class="tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Secure online payments through Razorpay</span></li>
+      </ul></div>
+    <small>&copy; 2026 QEVNIX. All rights reserved.</small>
+  </aside>
+  <section class="auth-main"><div class="auth-card">
+    <div class="tabs" role="tablist"><button class="tab" type="button" role="tab" data-tab="login">Log in</button><button class="tab" type="button" role="tab" data-tab="register">Create account</button></div>
+    <div id="loginPane"><h1>Welcome back</h1><p class="sub">Log in to open your dashboard.</p>
+      <form id="loginForm"><label for="le">Email address</label><input id="le" name="email" type="email" required autocomplete="username"><label for="lp">Password</label><input id="lp" name="password" type="password" required autocomplete="current-password"><button class="btn btn-primary" type="submit">Log in</button></form>
+      <p id="loginMessage" class="msg" role="status"></p></div>
+    <div id="registerPane" class="hidden"><h1>Create your account</h1><p class="sub">It takes a minute. You will use it to buy a plan and track your project.</p>
+      <form id="registerForm"><label for="rn">Your name</label><input id="rn" name="name" required autocomplete="name"><label for="re">Email address</label><input id="re" name="email" type="email" required autocomplete="username"><label for="rph">Mobile number</label><input id="rph" name="phone" type="tel" inputmode="tel" required autocomplete="tel" placeholder="10-digit number"><label for="rp">Password</label><input id="rp" name="password" type="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"><button class="btn btn-lime" type="submit">Create my account</button></form>
+      <p id="registerMessage" class="msg" role="status"></p></div>
+    <a class="auth-back" href="index.html">&larr; Back to website</a>
+  </div></section>
+</main>
+
+<div id="appView" class="hidden">
+  <header class="topbar"><div class="bar">
+    <a href="index.html" aria-label="QEVNIX home"><img class="logo" src="logo.png" alt="QEVNIX" width="155" height="42"></a>
+    <nav aria-label="Dashboard"><a href="#overview" data-nav="overview">Overview</a><a href="#products" data-nav="products">My Products</a><a href="manage-subscription.html">Billing</a></nav>
+    <div class="right"><div class="me"><span class="av" id="avatar">Q</span><span class="nm" id="meName"></span></div><button id="logout" class="btn btn-ghost btn-sm" type="button">Log out</button></div>
+  </div></header>
+
+  <div class="wrap">
+  <section id="tab-overview">
+    <div class="hero"><h1 id="welcome">Welcome</h1><p class="mail" id="welcomeEmail"></p>
+      <div class="stats"><div class="stat"><small>Projects</small><b id="stProjects">0</b><span>websites &amp; services</span></div><div class="stat"><small>Products</small><b id="stProducts">0</b><span id="stProductsSub">on your website</span></div><div class="stat"><small>Plan</small><b id="stPlan">None</b><span id="stPlanSub">monthly plan</span></div></div></div>
+    <div class="actions">
+      <a class="action" href="index.html#pricing"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#152033" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span><span><h3>Buy a plan</h3><p>Website packages and monthly plans.</p></span></a>
+      <a class="action" href="manage-subscription.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#152033" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span><span><h3>Billing</h3><p>Invoices and payment history.</p></span></a>
+      <a class="action" href="https://wa.me/917282851582" rel="noopener"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#152033" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg></span><span><h3>Need help?</h3><p>Chat with QEVNIX on WhatsApp.</p></span></a>
+    </div>
+    <div class="sect"><div class="sect-h"><div><h2>My projects</h2><p>Follow every step from order to launch.</p></div></div><div id="projects"></div></div>
+  </section>
+
+  <section id="tab-products" class="hidden">
+    <div class="sect-h" style="margin-top:6px"><div><h1 style="font-size:28px">My Products</h1><p class="muted" style="margin-top:4px">Add, edit and remove products. Changes appear on your website within a minute.</p></div>
+      <div style="display:flex;gap:16px;align-items:end;flex-wrap:wrap"><div class="meter"><div class="row"><span>Products</span><span id="meterTxt">0</span></div><div class="bar-bg"><div class="bar-fg" id="meterBar" style="width:0"></div></div></div><button id="addBtn" class="btn btn-lime" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add product</button></div></div>
+    <div id="lockNote" class="notice hidden"><p id="lockText"></p><a class="btn btn-primary btn-sm" href="index.html#pricing">Choose a plan</a></div>
+    <div id="productGrid" class="grid"></div>
+    <details class="card how hidden" id="howBox"><summary>Show these products on your own website</summary><p>QEVNIX adds this once to your website. After that, every product you add here appears automatically. Your store ID is <b id="storeId"></b>.</p><pre id="embedCode"></pre><button class="btn btn-ghost btn-sm" id="copyEmbed" type="button" style="margin-top:12px">Copy code</button></details>
+  </section>
+  </div>
+</div>
+
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet">
+  <h2 id="mTitle">Add product</h2>
+  <form id="pForm" novalidate>
+    <label for="pPhoto" style="margin-top:18px">Photo</label>
+    <label class="drop" for="pPhoto" style="margin:0;font-weight:400"><span class="thumb" id="pThumb"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span><span><b id="pPhotoTxt">Choose a photo</b><span>JPG, PNG or WebP. It is resized automatically.</span></span></label>
+    <input id="pPhoto" class="sr" type="file" accept="image/*">
+    <label for="pName">Product name</label><input id="pName" maxlength="120" required>
+    <div class="field-row"><div><label for="pPrice">Price (&#8377;)</label><input id="pPrice" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 799"></div><div><label for="pCat">Category</label><input id="pCat" maxlength="60" placeholder="e.g. Women"></div></div>
+    <label for="pDesc">Description</label><textarea id="pDesc" maxlength="1000" placeholder="A short description customers will see"></textarea>
+    <p id="pMsg" class="msg" role="alert"></p>
+    <div class="btns"><button id="pCancel" class="btn btn-ghost" type="button">Cancel</button><button id="pSave" class="btn btn-primary" type="submit">Save product</button></div>
+  </form></div></div>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "qevnix_customer_token", STEPS = ["Received", "In Progress", "Review", "Live"];
+  var PLAN_NAMES = { maintenance_basic: "Basic", maintenance_standard: "Standard", maintenance_premium: "Premium" };
+  var $ = function (id) { return document.getElementById(id); };
+  var token = ""; try { token = sessionStorage.getItem(KEY) || ""; } catch (e) {}
+  var state = { me: null, projects: [], cat: null, editing: null, newKey: null, busy: false };
+  var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+  var inr = function (n) { return "₹" + Number(n || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 }); };
+  var save = function (t) { token = t; try { t ? sessionStorage.setItem(KEY, t) : sessionStorage.removeItem(KEY); } catch (e) {} };
+
+  function api(method, path, body, raw) {
+    var h = {}; if (token) h.Authorization = "Bearer " + token;
+    if (raw) h["Content-Type"] = raw.type; else if (body) h["Content-Type"] = "application/json";
+    return fetch(path, { method: method, headers: h, body: raw || (body ? JSON.stringify(body) : undefined) }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) { var e = new Error(d.error || "Something went wrong. Please try again."); e.status = r.status; throw e; } return d; });
+    });
+  }
+  function toast(t) { var el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(function () { el.remove(); }, 3200); }
+
+  /* ---------- views ---------- */
+  function show(view) { ["boot", "authView", "appView"].forEach(function (v) { $(v).classList.toggle("hidden", v !== view); }); }
+  function setTab(name) {
+    document.querySelectorAll(".tab").forEach(function (t) { t.setAttribute("aria-selected", String(t.dataset.tab === name)); });
+    $("loginPane").classList.toggle("hidden", name !== "login"); $("registerPane").classList.toggle("hidden", name !== "register");
+  }
+  document.querySelectorAll(".tab").forEach(function (t) { t.addEventListener("click", function () { setTab(t.dataset.tab); }); });
+  setTab(location.hash === "#register" ? "register" : "login");
+
+  function route() {
+    var tab = location.hash === "#products" ? "products" : "overview";
+    $("tab-overview").classList.toggle("hidden", tab !== "overview"); $("tab-products").classList.toggle("hidden", tab !== "products");
+    document.querySelectorAll("[data-nav]").forEach(function (a) { if (a.dataset.nav === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", function () { if (token && state.me) route(); else if (location.hash === "#register") setTab("register"); });
+
+  /* ---------- rendering ---------- */
+  function greeting() { var h = new Date().getHours(); return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"; }
+  function pillClass(s) { return s === "Live" ? "live" : s === "Review" ? "review" : s === "In Progress" ? "progress" : ""; }
+  var CHECK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;top:7px;left:50%;margin-left:-6px;z-index:2"><path d="M20 6 9 17l-5-5"/></svg>';
+  function tracker(status) {
+    var at = STEPS.indexOf(status);
+    return '<ol class="track">' + STEPS.map(function (s, i) { return '<li class="' + (i < at || (i === at && s === "Live") ? "done" : i === at ? "now" : "") + '">' + ((i < at || (i === at && s === "Live")) ? CHECK : "") + s + "</li>"; }).join("") + "</ol>";
+  }
+  function projectCard(p) {
+    return '<article class="card project"><div class="project-top"><div><h3>' + esc(p.title) + '</h3><p class="desc">' + esc(p.description || "No additional project notes yet.") + '</p></div><span class="pill ' + pillClass(p.status) + '">' + esc(p.status) + "</span></div>" + tracker(p.status) +
+      '<div class="kv"><div><small>Payment</small><b>' + esc(p.paymentStatus) + "</b></div><div><small>Total</small><b>" + inr(p.totalAmount) + "</b></div><div><small>Paid</small><b>" + inr(p.paidAmount) + "</b></div><div><small>Balance due</small><b>" + inr(p.balanceAmount) + "</b></div></div>" +
+      '<p class="muted" style="margin-top:12px;font-size:13px">Last updated: ' + (p.updatedAt ? new Date(p.updatedAt).toLocaleString("en-IN") : "—") + "</p></article>";
+  }
+  var EMPTY_ICON = '<svg width="64" height="64" viewBox="0 0 64 64" fill="none"><rect x="6" y="10" width="52" height="38" rx="8" fill="#edf0e9"/><rect x="6" y="10" width="52" height="10" rx="5" fill="#b9e36c"/><circle cx="13" cy="15" r="1.8" fill="#152033"/><circle cx="19" cy="15" r="1.8" fill="#152033"/><rect x="14" y="28" width="22" height="4" rx="2" fill="#c9d3bd"/><rect x="14" y="36" width="34" height="4" rx="2" fill="#dde2d8"/><rect x="22" y="52" width="20" height="4" rx="2" fill="#c9d3bd"/></svg>';
+  function renderProjects() {
+    $("projects").innerHTML = state.projects.length ? state.projects.map(projectCard).join("") :
+      '<div class="card empty">' + EMPTY_ICON + "<h3>You do not have any plan yet</h3><p>Choose a website package or a monthly plan to get started. Your project will appear here.</p><a class=\"btn btn-lime\" href=\"index.html#pricing\">Choose a plan to get started</a></div>";
+  }
+  function renderOverview() {
+    var name = state.me.name || "there";
+    $("welcome").textContent = greeting() + ", " + name.split(" ")[0]; $("welcomeEmail").textContent = state.me.email;
+    $("avatar").textContent = name.trim().charAt(0).toUpperCase() || "Q"; $("meName").textContent = name;
+    $("stProjects").textContent = state.projects.length;
+    var c = state.cat;
+    $("stProducts").textContent = c ? c.used : 0; $("stProductsSub").textContent = c && c.canEdit ? (c.limit === -1 ? "unlimited plan" : "of " + c.limit + " allowed") : "on your website";
+    $("stPlan").textContent = c && c.canEdit ? (PLAN_NAMES[c.plan] || "Active") : "None"; $("stPlanSub").textContent = c && c.canEdit ? "monthly plan active" : "no active monthly plan";
+    renderProjects();
+  }
+  var PH = '<svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>';
+  function productCard(p, canEdit) {
+    return '<article class="card prod" data-id="' + p.id + '"><div class="ph">' + (p.image ? '<img src="' + esc(p.image) + '" alt="' + esc(p.name) + '" loading="lazy">' : PH) + (p.visible ? "" : '<span class="badge">Hidden</span>') + '</div><div class="bd"><h3>' + esc(p.name) + "</h3>" +
+      (p.price != null ? '<div class="price">' + inr(p.price) + "</div>" : "") + (p.category ? '<span class="cat">' + esc(p.category) + "</span>" : "") +
+      (canEdit ? '<div class="ops"><button class="btn btn-ghost btn-sm" data-act="edit" type="button">Edit</button><button class="btn btn-ghost btn-sm" data-act="toggle" type="button">' + (p.visible ? "Hide" : "Show") + '</button><button class="btn btn-danger btn-sm" data-act="remove" type="button">Remove</button></div>' : "") + "</div></article>";
+  }
+  function renderProducts() {
+    var c = state.cat; if (!c) return;
+    var pct = c.limit === -1 ? Math.min(100, c.used * 4) : (c.limit > 0 ? Math.min(100, Math.round(c.used / c.limit * 100)) : 0);
+    $("meterTxt").textContent = c.limit === -1 ? c.used + " (unlimited)" : c.used + " of " + c.limit; $("meterBar").style.width = pct + "%";
+    var full = c.limit !== -1 && c.used >= c.limit;
+    $("addBtn").disabled = !c.canEdit || full;
+    $("lockNote").classList.toggle("hidden", c.canEdit && !full);
+    $("lockText").textContent = !c.canEdit ? "Editing needs an active monthly plan. Your products stay visible on your website for 90 days after a plan ends, and you can renew any time to edit again." : "You have reached your plan limit. Remove a product or upgrade your plan to add more.";
+    $("productGrid").innerHTML = c.products.length ? c.products.map(function (p) { return productCard(p, c.canEdit); }).join("") :
+      '<div class="card empty" style="grid-column:1/-1">' + EMPTY_ICON + "<h3>No products yet</h3><p>" + (c.canEdit ? "Add your first product with a photo, name and price." : "Subscribe to a monthly plan to start adding products.") + "</p>" + (c.canEdit ? '<button class="btn btn-lime" type="button" data-act="add">Add your first product</button>' : '<a class="btn btn-lime" href="index.html#pricing">Choose a plan</a>') + "</div>";
+    $("howBox").classList.remove("hidden"); $("storeId").textContent = c.storeKey;
+    $("embedCode").textContent = '<div id="qevnix-products"></div>\n<script src="https://qevnix.in/shop-embed.js" data-store="' + c.storeKey + '" async><\/script>';
+  }
+
+  async function loadAll() {
+    var results = await Promise.all([api("GET", "/api/customer/projects"), api("GET", "/api/catalogue/products").catch(function (e) { if (e.status === 401) throw e; return null; })]);
+    state.me = results[0].customer; state.projects = results[0].projects; state.cat = results[1];
+    renderOverview(); renderProducts(); show("appView"); route();
+  }
+  async function boot() {
+    if (!token) { show("authView"); return; }
+    try { await loadAll(); } catch (e) { save(""); show("authView"); if (e.message) { $("loginMessage").textContent = e.status === 401 ? "" : e.message; $("loginMessage").className = "msg error"; } }
+  }
+
+  /* ---------- auth ---------- */
+  $("loginForm").addEventListener("submit", async function (e) {
+    e.preventDefault(); var f = new FormData(e.currentTarget), m = $("loginMessage"), b = e.currentTarget.querySelector("button"); m.className = "msg"; m.textContent = "Signing in…"; b.disabled = true;
+    try { var d = await api("POST", "/api/auth/login", { email: f.get("email"), password: f.get("password") }); save(d.token); m.textContent = ""; await loadAll(); }
+    catch (err) { m.textContent = err.message; m.className = "msg error"; show("authView"); }
+    b.disabled = false;
+  });
+  $("registerForm").addEventListener("submit", async function (e) {
+    e.preventDefault(); var f = new FormData(e.currentTarget), m = $("registerMessage"), b = e.currentTarget.querySelector("button"), phone = String(f.get("phone") || "").replace(/\D/g, "").slice(-10);
+    if (phone.length !== 10) { m.textContent = "Please enter a valid 10-digit mobile number."; m.className = "msg error"; return; }
+    m.className = "msg"; m.textContent = "Creating your account…"; b.disabled = true;
+    try { var d = await api("POST", "/api/auth/register", { name: f.get("name"), email: f.get("email"), phone: phone, password: f.get("password") }); save(d.token); m.textContent = ""; await loadAll(); }
+    catch (err) { m.textContent = err.message; m.className = "msg error"; show("authView"); }
+    b.disabled = false;
+  });
+  $("logout").addEventListener("click", async function () {
+    try { if (token) await api("POST", "/api/auth/logout"); } catch (e) {}
+    save(""); state.me = null; show("authView"); setTab("login"); $("loginMessage").className = "msg ok"; $("loginMessage").textContent = "You have logged out.";
+  });
+
+  /* ---------- products ---------- */
+  function compress(file) {
+    var MAX = 1200;
+    var load = window.createImageBitmap ? createImageBitmap(file, { imageOrientation: "from-image" }).catch(function () { return createImageBitmap(file); }) :
+      new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = URL.createObjectURL(file); });
+    return load.then(function (img) {
+      var w = img.width, h = img.height, k = Math.min(1, MAX / Math.max(w, h)); var cv = document.createElement("canvas"); cv.width = Math.round(w * k); cv.height = Math.round(h * k);
+      var ctx = cv.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height);
+      var enc = function (type, q) { return new Promise(function (res) { cv.toBlob(res, type, q); }); };
+      return enc("image/webp", 0.82).then(function (b) { return b && b.type === "image/webp" ? b : enc("image/jpeg", 0.85); }).then(function (b) { return b && b.size > 1.8 * 1024 * 1024 ? enc("image/jpeg", 0.6) : b; });
+    });
+  }
+  function openModal(p) {
+    state.editing = p || null; state.newKey = null; state.newPreview = null;
+    $("mTitle").textContent = p ? "Edit product" : "Add product"; $("pName").value = p ? p.name : ""; $("pPrice").value = p && p.price != null ? p.price : ""; $("pCat").value = p ? (p.category || "") : ""; $("pDesc").value = p ? (p.description || "") : "";
+    $("pPhoto").value = ""; $("pThumb").innerHTML = p && p.image ? '<img src="' + esc(p.image) + '" alt="">' : PH; $("pPhotoTxt").textContent = p && p.image ? "Change photo" : "Choose a photo";
+    $("pMsg").textContent = ""; $("pMsg").className = "msg"; $("pSave").disabled = false; $("modal").classList.remove("hidden"); $("pName").focus();
+  }
+  function closeModal() { $("modal").classList.add("hidden"); }
+  $("pCancel").addEventListener("click", closeModal);
+  $("modal").addEventListener("click", function (e) { if (e.target === $("modal")) closeModal(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeModal(); });
+  $("addBtn").addEventListener("click", function () { openModal(null); });
+
+  $("pPhoto").addEventListener("change", async function () {
+    var f = this.files && this.files[0]; if (!f) return; var m = $("pMsg"); m.className = "msg"; m.textContent = "Preparing photo…"; $("pSave").disabled = true;
+    try {
+      var blob = await compress(f); state.newPreview = blob; $("pThumb").innerHTML = '<img src="' + URL.createObjectURL(blob) + '" alt="">'; $("pPhotoTxt").textContent = f.name; m.textContent = "";
+    } catch (e) { state.newPreview = null; m.textContent = "This photo format is not supported. Please choose a JPG or PNG photo."; m.className = "msg error"; }
+    $("pSave").disabled = false;
+  });
+  $("pForm").addEventListener("submit", async function (e) {
+    e.preventDefault(); var m = $("pMsg"); m.className = "msg";
+    var name = $("pName").value.trim(); if (name.length < 2) { m.textContent = "Please enter the product name."; m.className = "msg error"; return; }
+    $("pSave").disabled = true;
+    try {
+      var imageKey;
+      if (state.newPreview) { m.textContent = "Uploading photo…"; imageKey = (await api("POST", "/api/catalogue/upload", null, state.newPreview)).key; }
+      m.textContent = "Saving…";
+      var body = { name: name, price: $("pPrice").value, category: $("pCat").value.trim(), description: $("pDesc").value.trim() }; if (imageKey) body.imageKey = imageKey;
+      if (state.editing) await api("PUT", "/api/catalogue/products/" + state.editing.id, body); else await api("POST", "/api/catalogue/products", body);
+      closeModal(); toast(state.editing ? "Product updated" : "Product added"); state.cat = await api("GET", "/api/catalogue/products"); renderOverview(); renderProducts();
+    } catch (err) { m.textContent = err.message; m.className = "msg error"; }
+    $("pSave").disabled = false;
+  });
+  $("tab-products").addEventListener("click", async function (e) {
+    var b = e.target.closest("[data-act]"); if (!b) return;
+    if (b.dataset.act === "add") return openModal(null);
+    var card = b.closest(".prod"); var p = state.cat.products.find(function (x) { return String(x.id) === card.dataset.id; }); if (!p) return;
+    try {
+      if (b.dataset.act === "edit") return openModal(p);
+      if (b.dataset.act === "toggle") { await api("PUT", "/api/catalogue/products/" + p.id, { visible: !p.visible }); toast(p.visible ? "Product hidden from your website" : "Product is visible again"); }
+      if (b.dataset.act === "remove") { if (!window.confirm('Remove "' + p.name + '" from your website? This cannot be undone.')) return; await api("DELETE", "/api/catalogue/products/" + p.id); toast("Product removed"); }
+      state.cat = await api("GET", "/api/catalogue/products"); renderOverview(); renderProducts();
+    } catch (err) { toast(err.message); }
+  });
+  $("copyEmbed").addEventListener("click", function () { var t = $("embedCode").textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast("Code copied"); }, function () { toast("Select the code and copy it"); }); });
+
+  boot();
+})();
+</script></body></html>
